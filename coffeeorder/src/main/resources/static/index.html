@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Haven</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f5f0e8;
+            color:#333;
+        }
+
+        /* Navbar */
+
+        nav{
+            position:fixed;
+            top:0;
+            width:100%;
+            background:rgba(27,18,13,0.95);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 8%;
+            z-index:1000;
+        }
+
+        .logo{
+            color:#fff;
+            font-size:30px;
+            font-weight:bold;
+            font-family:'Playfair Display',serif;
+        }
+
+        nav ul{
+            display:flex;
+            gap:30px;
+            list-style:none;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:white;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#d4a373;
+        }
+
+        /* Hero */
+
+        .hero{
+            height:100vh;
+            background:
+                    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+                    url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+        }
+
+        .hero-content h1{
+            font-size:5rem;
+            font-family:'Playfair Display',serif;
+        }
+
+        .hero-content p{
+            margin-top:15px;
+            font-size:1.2rem;
+        }
+
+        .hero button{
+            margin-top:25px;
+            padding:15px 35px;
+            border:none;
+            border-radius:30px;
+            background:#d4a373;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .hero button:hover{
+            transform:translateY(-3px);
+        }
+
+        /* Featured Drinks */
+
+        .section-title{
+            text-align:center;
+            margin:70px 0 40px;
+            font-size:2.5rem;
+            font-family:'Playfair Display',serif;
+        }
+
+        .cards{
+            width:90%;
+            margin:auto;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 10px 25px rgba(0,0,0,.1);
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:20px;
+        }
+
+        .card-content h3{
+            margin-bottom:10px;
+        }
+
+        /* Order Section */
+
+        .order-section{
+            margin-top:80px;
+            padding:80px 10%;
+            background:#1b120d;
+            color:white;
+        }
+
+        .order-box{
+            max-width:700px;
+            margin:auto;
+            text-align:center;
+        }
+
+        .order-box h2{
+            margin-bottom:20px;
+            font-size:2.5rem;
+        }
+
+        .order-box input{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:10px;
+            margin-bottom:20px;
+            font-size:16px;
+        }
+
+        .order-box button{
+            padding:15px 35px;
+            border:none;
+            border-radius:30px;
+            background:#d4a373;
+            color:white;
+            cursor:pointer;
+        }
+
+        .response{
+            margin-top:20px;
+            background:#2d2018;
+            padding:15px;
+            border-radius:10px;
+            display:none;
+        }
+
+        /* Orders */
+
+        .orders{
+            padding:80px 10%;
+        }
+
+        .orders ul{
+            list-style:none;
+            max-width:700px;
+            margin:auto;
+        }
+
+        .orders li{
+            background:white;
+            margin-bottom:10px;
+            padding:15px;
+            border-radius:10px;
+            box-shadow:0 3px 10px rgba(0,0,0,.1);
+        }
+
+        /* Footer */
+
+        footer{
+            background:#1b120d;
+            color:white;
+            text-align:center;
+            padding:25px;
+        }
+
+        @media(max-width:768px){
+
+            .hero-content h1{
+                font-size:3rem;
+            }
+
+            nav{
+                flex-direction:column;
+                gap:15px;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">☕ Coffee Haven</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#orders">Orders</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Premium Coffee Experience</h1>
+        <p>Handcrafted coffee made from the finest beans.</p>
+        <button onclick="document.getElementById('order').scrollIntoView()">
+            Order Now
+        </button>
+    </div>
+</section>
+
+<section id="menu">
+
+    <h2 class="section-title">Featured Drinks</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80">
+            <div class="card-content">
+                <h3>Latte</h3>
+                <p>Rich espresso blended with silky steamed milk.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?auto=format&fit=crop&w=800&q=80">
+            <div class="card-content">
+                <h3>Cappuccino</h3>
+                <p>Perfect balance of espresso, milk and foam.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80">
+            <div class="card-content">
+                <h3>Mocha</h3>
+                <p>Chocolate infused espresso delight.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="order-section" id="order">
+
+    <div class="order-box">
+
+        <h2>Order Your Coffee</h2>
+
+        <input
+                type="text"
+                id="coffeeType"
+                placeholder="Enter coffee type (Latte, Mocha...)">
+
+        <button onclick="orderCoffee()">
+            Order Coffee
+        </button>
+
+        <div id="response" class="response"></div>
+
+    </div>
+
+</section>
+
+<section class="orders" id="orders">
+
+    <h2 class="section-title">Recent Orders</h2>
+
+    <ul id="ordersList"></ul>
+
+</section>
+
+<footer>
+    ☕ Coffee Haven | Crafted with Love
+</footer>
+
+<script>
+
+    async function orderCoffee(){
+
+        const coffeeType =
+            document.getElementById("coffeeType").value.trim();
+
+        if(!coffeeType){
+            alert("Please enter a coffee type");
+            return;
+        }
+
+        try{
+
+            const response =
+                await fetch(`http://localhost:8080/coffee/${coffeeType}`);
+
+            const data = await response.text();
+
+            const result =
+                document.getElementById("response");
+
+            result.style.display="block";
+            result.innerHTML="✅ " + data;
+
+            document.getElementById("coffeeType").value="";
+
+            loadOrders();
+
+        }
+        catch(error){
+            console.error(error);
+        }
+    }
+
+    async function loadOrders(){
+
+        try{
+
+            const response =
+                await fetch("http://localhost:8080/coffee/orders");
+
+            const orders = await response.json();
+
+            const list =
+                document.getElementById("ordersList");
+
+            list.innerHTML="";
+
+            orders.forEach(order=>{
+
+                const li=document.createElement("li");
+
+                li.innerHTML="☕ " + order;
+
+                list.appendChild(li);
+
+            });
+
+        }
+        catch(error){
+            console.error(error);
+        }
+    }
+
+    loadOrders();
+
+</script>
+
+</body>
+</html>
